@@ -19,6 +19,7 @@ body {
     min-height: 100vh;
     font-family: 'Courier New', Courier, monospace;
     color: #e6f1ff;
+    overflow-x: hidden;
 }
 
 
@@ -41,7 +42,7 @@ nav {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-     position: sticky;
+    position: sticky;
     top: 0;
     z-index: 1000; /* يضمن بقاء الناف فوق جميع العناصر والصور عند التمرير */
     
@@ -80,6 +81,7 @@ nav .nav-links {
     align-items: center;
     justify-content: center;
     gap: 20px;
+    flex-wrap: wrap;
 }
 
 
@@ -141,7 +143,7 @@ main {
     border-radius: 18px;
     box-shadow: 0 16px 40px #c471f5;
 
-     border: 2px solid #3DFF8B;
+    border: 2px solid #3DFF8B;
     box-shadow:
         0 0 18px rgba(61, 255, 139, 0.32),
         0 10px 26px rgba(0, 0, 0, 0.45);
@@ -164,7 +166,7 @@ main h1 .new-line {
     margin-top: 12px;
     font-size: 36px;
     color: #f4f8fb;
-        word-spacing: 0.5px;
+    word-spacing: 0.5px;
 
 }
 
@@ -173,13 +175,14 @@ main h1 .green,
 main h1 .cc {
     color: #3DFF8B;
     text-shadow: 0 0 16px rgba(61, 255, 139, 0.35);
-            word-spacing: 1px;
+    word-spacing: 1px;
 
 }
 
 /* غاية الكود: تحديد أبعاد وقص الصورة التوضيحية داخل القسم الرئيسي */
 main .pi {
     width: 280px;
+    max-width: 100%;
     height: 200px;
     flex-shrink: 0;
     object-fit: cover;
@@ -208,6 +211,7 @@ main:hover {
 /* غاية الكود: توسيط وتباعد العبارة التعريفية وتحديد ارتفاع أسطرها */
 div.cv {
     margin: 15px auto 70px; /* 30px للأعلى، auto لليمين واليسار، 0 للأسفل */
+    padding: 0 16px;
     text-align: center;
     line-height: 50px;
     font-size: 14px;
@@ -227,13 +231,15 @@ form {
     justify-content: center;
     gap: 12px;
     width: fit-content;
+    max-width: 94%;
     margin: 40px auto;
 }
 
 /* غاية الكود: تنسيق حقل إدخال البحث الدائري وحدوده ولونه وحركته */
 form .in {
     flex: 1;
-  width: 550px;
+    width: 550px;
+    max-width: 100%;
     height: 60px;
     padding: 0 22px;
     border-radius: 50px;
@@ -252,13 +258,14 @@ input.in::placeholder {
     color: #101c30;
     font-size: 16px;
     font-weight: 550;
-    opacity:1;
+    opacity: 1;
 }
 
 
 /* غاية الكود: تنسيق زر البحث الدائري ولونه وحركته عند التفاعل */
 form .btn {
     width: 150px;
+    flex-shrink: 0;
     font-size: 18px;
     font-weight: bold;
     color: #0E1625;
@@ -275,7 +282,7 @@ form .btn {
 
 /* غاية الكود: تغيير لون زر البحث ورفعه وإضافة ظل متوهج عند التحويم عليه */
 form .btn:hover {
-  background-color: #00c6ff;
+    background-color: #00c6ff;
     transform: translateY(-3px);
     box-shadow: 0 8px 22px rgba(61, 255, 139, 0.35);
 }
@@ -323,6 +330,7 @@ section {
     justify-content: center;
     gap: 200px;
     margin: 100px auto;
+    padding: 0 16px;
 }
 
 /* غاية الكود: تنسيق زر الإبلاغ عن مفقود بتدرج أخضر وحدود وظلال بارزة */
@@ -334,9 +342,9 @@ section a.ma {
     padding: 0 36px;
     border-radius: 50px;
     text-decoration: none;
-   font-size: 20px;
+    font-size: 20px;
     font-weight: bold;
-font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     color: #0E1625;
     background: linear-gradient(135deg, #64ffa4 0%, #3DFF8B 55%, #1fd66c 100%);
     border: 2px solid rgba(223, 212, 212, 0.35);
@@ -346,6 +354,7 @@ font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
         0 8px 22px rgba(245, 237, 237, 0.38);
     transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
     width: 400px;
+    max-width: 100%;
     flex-direction: row-reverse;
     gap: 17px;
 
@@ -356,13 +365,13 @@ font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 /* غاية الكود: تغيير تدرج لون زر الإبلاغ ورفعه قليلاً عند التحويم عليه */
 section a.ma:hover {
     transform: translateY(-3px) scale(1.015);
-  background: linear-gradient(135deg, #22c7fc 0%, #00B8F4 55%, #0095c8 100%);
-  color: #101c30;
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow:
-    0 14px 28px -6px rgba(39, 161, 170, 0.45),
-    0 6px 14px -4px rgba(22, 35, 59, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, #22c7fc 0%, #00B8F4 55%, #0095c8 100%);
+    color: #101c30;
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow:
+        0 14px 28px -6px rgba(39, 161, 170, 0.45),
+        0 6px 14px -4px rgba(22, 35, 59, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 
@@ -396,47 +405,49 @@ nav div.ww {
 
 /* غاية الكود: تنسيق شارة عنوان قسم أحدث البلاغات بتدرج بنفسجي وحواف دائرية */
 .h {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 400px;
-  padding: 14px 32px;
-  margin: 20px 470px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #c471f5 0%, #c471f5 55%, #c847cc 100%);
-  color: #07131a;
-  font-weight: 600;
-  font-size: 15px;
-  letter-spacing: 0.4px;
-  text-decoration: none;
-  cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow:
-    0 10px 24px -6px rgba(0, 184, 244, 0.38),
-    0 4px 12px -4px rgba(22, 35, 59, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.22s ease,
-    border-color 0.22s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 400px;
+    max-width: 92%;
+    padding: 14px 32px;
+    margin: 20px auto;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #c471f5 0%, #c471f5 55%, #c847cc 100%);
+    color: #07131a;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow:
+        0 10px 24px -6px rgba(0, 184, 244, 0.38),
+        0 4px 12px -4px rgba(22, 35, 59, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.22s ease,
+        border-color 0.22s ease;
 }
 
 
 
 /* غاية الكود: تغيير لون شارة العنوان ورفعها عند مرور المؤشر عليها */
 .h:hover {
-  transform: translateY(-3px) scale(1.015);
-  background: linear-gradient(135deg, #22c7fc 0%, #00B8F4 55%, #0095c8 100%);
-  color: #101c30;
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow:
-    0 14px 28px -6px rgba(39, 161, 170, 0.45),
-    0 6px 14px -4px rgba(22, 35, 59, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px) scale(1.015);
+    background: linear-gradient(135deg, #22c7fc 0%, #00B8F4 55%, #0095c8 100%);
+    color: #101c30;
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow:
+        0 14px 28px -6px rgba(39, 161, 170, 0.45),
+        0 6px 14px -4px rgba(22, 35, 59, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 /* ==========================================   ========================================== */
@@ -448,13 +459,13 @@ nav div.ww {
 /* غاية الكود: ترتيب صفوف بطاقات البلاغات بنظام مرن متجاوب مع تحديد العرض والمسافات */
 .zz,
 .xm {
-  width: min(92%, 1160px);
-  margin: 24px auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: stretch;
-  gap: 28px;
+    width: min(92%, 1160px);
+    margin: 24px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 28px;
 }
 
 /* ==========================================
@@ -463,28 +474,28 @@ nav div.ww {
 /* غاية الكود: تنسيق بطاقة البلاغ الفردية من حيث الأبعاد والحدود والخلفية والترتيب العمودي */
 .zz section,
 .xm section {
-  flex: 1 1 280px;
-  max-width: 340px;
-  min-height: 360px;
-  padding: 28px 22px 32px;
-  border-radius: 32px;
-  border: 2px solid rgba(34, 199, 252, 0.45);
-  background: linear-gradient(180deg, #101c30 0%, #162540 100%);
-  box-shadow: 0 14px 32px rgba(9, 18, 34, 0.25);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    flex: 1 1 280px;
+    max-width: 340px;
+    min-height: 360px;
+    padding: 28px 22px 32px;
+    border-radius: 32px;
+    border: 2px solid rgba(34, 199, 252, 0.45);
+    background: linear-gradient(180deg, #101c30 0%, #162540 100%);
+    box-shadow: 0 14px 32px rgba(9, 18, 34, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 /* غاية الكود: رفع بطاقة البلاغ وإبراز حدودها وظلها عند التحويم عليها */
 .zz section:hover,
 .xm section:hover {
-  transform: translateY(-6px);
-  border-color: #22c7fc;
-  box-shadow: 0 18px 38px rgba(34, 199, 252, 0.22);
+    transform: translateY(-6px);
+    border-color: #22c7fc;
+    box-shadow: 0 18px 38px rgba(34, 199, 252, 0.22);
 }
 
 /* ==========================================
@@ -493,26 +504,26 @@ nav div.ww {
 /* غاية الكود: تنسيق إطار وصندوق عرض صورة المفقود داخل كل بطاقة */
 .zz section div,
 .xm section div {
-  box-sizing: border-box;
-  width: 150px;
-  height: 150px;
-  margin-top: 4px;
-  padding: 0;
-  border-radius: 24px;
-  background-color: #00b8f4;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  overflow: hidden;
-  border: 2px solid rgba(100, 255, 164, 0.45);
-  box-shadow: 0 10px 24px rgba(0, 184, 244, 0.25);
-  flex-shrink: 0;
+    box-sizing: border-box;
+    width: 150px;
+    height: 150px;
+    margin-top: 4px;
+    padding: 0;
+    border-radius: 24px;
+    background-color: #00b8f4;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    border: 2px solid rgba(100, 255, 164, 0.45);
+    box-shadow: 0 10px 24px rgba(0, 184, 244, 0.25);
+    flex-shrink: 0;
 }
 
 /* غاية الكود: زيادة استدارة حواف صندوق الصورة لبطاقات محددة */
 .zz section.cc div,
 .xm section.zv div {
-  border-radius: 32px;
+    border-radius: 32px;
 }
 
 /* ==========================================
@@ -521,19 +532,19 @@ nav div.ww {
 /* غاية الكود: تعيين صورة خلفية لبطاقة الكتاب */
 .zz section.aa div,
 .xm section.aa div {
-  background-image: url("db7489fc0fdd6057d51c762567eba685.jpg");
+    background-image: url("db7489fc0fdd6057d51c762567eba685.jpg");
 }
 
 /* غاية الكود: تعيين صورة خلفية لبطاقة الآيفون */
 .zz section.bb div,
 .xm section.bb div {
-  background-image: url("312808ebe09c2845a5a9c602c11f8943.jpg");
+    background-image: url("312808ebe09c2845a5a9c602c11f8943.jpg");
 }
 
 /* غاية الكود: تعيين صورة خلفية لبطاقة الدراجة */
 .zz section.cc div,
 .xm section.cc div {
-  background-image: url("6d3ce75565eecc267968f6409f6d41de.jpg");
+    background-image: url("6d3ce75565eecc267968f6409f6d41de.jpg");
 }
 
 /* ==========================================
@@ -542,19 +553,19 @@ nav div.ww {
 /* غاية الكود: تعيين صورة خلفية لبطاقة المال */
 .zz section.zx div,
 .xm section.zx div {
-  background-image: url("52a97e8455ff61492e9ce377a5169e45.jpg");
+    background-image: url("52a97e8455ff61492e9ce377a5169e45.jpg");
 }
 
 /* غاية الكود: تعيين صورة خلفية لبطاقة السماعة */
 .zz section.zc div,
 .xm section.zc div {
-  background-image: url("3827e7a9fae50319039fe52bcf79a202.jpg");
+    background-image: url("3827e7a9fae50319039fe52bcf79a202.jpg");
 }
 
 /* غاية الكود: تعيين صورة خلفية لبطاقة المفتاح */
 .zz section.zv div,
 .xm section.zv div {
-  background-image: url("74299e4f2b37a2d22d3baeb201531a6a.jpg");
+    background-image: url("74299e4f2b37a2d22d3baeb201531a6a.jpg");
 }
 
 /* ==========================================
@@ -563,34 +574,34 @@ nav div.ww {
 /* غاية الكود: تنسيق عنوان اسم الغرض المفقود داخل البطاقة */
 .zz section h1,
 .xm section h1 {
-  margin: 0;
-  padding: 4px 10px;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.35;
-  text-align: center;
-  color: #f4f8fc;
+    margin: 0;
+    padding: 4px 10px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    color: #f4f8fc;
 }
 
 /* غاية الكود: تنسيق نص موقع العثور على الغرض داخل البطاقة */
 .zz section h4,
 .xm section h4 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
-  text-align: center;
-  color: #8fd8ff;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    color: #8fd8ff;
 }
 
 /* غاية الكود: تنسيق نص وصف البلاغ داخل البطاقة */
 .zz section p,
 .xm section p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.65;
-  text-align: center;
-  color: #cbd8ea;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    text-align: center;
+    color: #cbd8ea;
 }
 
 /* ==========================================
@@ -599,35 +610,35 @@ nav div.ww {
 /* غاية الكود: تنسيق زر التواصل داخل بطاقات البلاغات */
 .zz section a,
 .xm section a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 170px;
-  min-height: 46px;
-  padding: 10px 22px;
-  margin-top: 6px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 700;
-  color: #0e192b;
-  background: linear-gradient(135deg, #64ffa4 0%, #3be898 100%);
-  box-shadow: 0 8px 18px rgba(100, 255, 164, 0.25);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 170px;
+    min-height: 46px;
+    padding: 10px 22px;
+    margin-top: 6px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0e192b;
+    background: linear-gradient(135deg, #64ffa4 0%, #3be898 100%);
+    box-shadow: 0 8px 18px rgba(100, 255, 164, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 /* غاية الكود: تحسين مظهر زر التواصل عند مرور المؤشر عليه */
 .zz section a:hover,
 .xm section a:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
-  box-shadow: 0 12px 22px rgba(100, 255, 164, 0.35);
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 12px 22px rgba(100, 255, 164, 0.35);
 }
 
 /* غاية الكود: إعادة زر التواصل لوضعه الطبيعي لحظة النقر */
 .zz section a:active,
 .xm section a:active {
-  transform: translateY(0);
+    transform: translateY(0);
 }
 
 /* ==========================================
@@ -635,44 +646,44 @@ nav div.ww {
    ========================================== */
 /* غاية الكود: تكييف عرض البطاقات وحجم صورها ونصوصها على الشاشات الصغيرة */
 @media (max-width: 600px) {
-  .zz,
-  .xm {
-    width: 94%;
-    gap: 18px;
-  }
+    .zz,
+    .xm {
+        width: 94%;
+        gap: 18px;
+    }
 
-  .zz section,
-  .xm section {
-    max-width: 100%;
-    min-height: auto;
-    padding: 22px 16px 26px;
-    border-radius: 24px;
-  }
+    .zz section,
+    .xm section {
+        max-width: 100%;
+        min-height: auto;
+        padding: 22px 16px 26px;
+        border-radius: 24px;
+    }
 
-  .zz section div,
-  .xm section div {
-    width: 130px;
-    height: 130px;
-  }
+    .zz section div,
+    .xm section div {
+        width: 130px;
+        height: 130px;
+    }
 
-  .zz section h1,
-  .xm section h1 {
-    font-size: 20px;
-  }
+    .zz section h1,
+    .xm section h1 {
+        font-size: 20px;
+    }
 }
 
 
 /* غاية الكود: إخفاء نص زر التواصل لبطاقة المال عند التحويم */
 /* إخفاء النص الأصلي عند تمرير الفأرة */
 .xm .zx a:hover {
-  font-size: 0;
+    font-size: 0;
 }
 
 /* غاية الكود: إظهار رقم هاتف صاحب بلاغ المال عند التحويم على الزر */
 /* إظهار الرقم الجديد بدلاً منه */
 .xm .zx a:hover::after {
-  content: "0946124312";
-  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+    content: "0946124312";
+    font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
 }
 
 
@@ -680,28 +691,28 @@ nav div.ww {
 
 /* غاية الكود: إخفاء نص زر التواصل لبطاقة السماعة عند التحويم */
 .xm .zc a:hover {
-  font-size: 0;
+    font-size: 0;
 }
 
 /* غاية الكود: إظهار رقم هاتف صاحب بلاغ السماعة عند التحويم على الزر */
 /* إظهار الرقم الجديد بدلاً منه */
 .xm .zc a:hover::after {
-  content: "0912548406";
-  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+    content: "0912548406";
+    font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
 }
 
 
 
 /* غاية الكود: إخفاء نص زر التواصل لبطاقة المفتاح عند التحويم */
 .xm .zv a:hover {
-  font-size: 0;
+    font-size: 0;
 }
 
 /* غاية الكود: إظهار رقم هاتف صاحب بلاغ المفتاح عند التحويم على الزر */
 /* إظهار الرقم الجديد بدلاً منه */
 .xm .zv a:hover::after {
-  content: "0921111111";
-  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+    content: "0921111111";
+    font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
 }
 
 
@@ -710,14 +721,14 @@ nav div.ww {
 
 /* غاية الكود: إخفاء نص زر التواصل لبطاقة الساعة عند التحويم */
 .zz .cc a:hover {
-  font-size: 0;
+    font-size: 0;
 }
 
 /* غاية الكود: إظهار رقم هاتف صاحب بلاغ الساعة عند التحويم على الزر */
 /* إظهار الرقم الجديد بدلاً منه */
 .zz .cc a:hover::after {
-  content: "0925152534";
-  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+    content: "0925152534";
+    font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
 }
 
 
@@ -725,14 +736,14 @@ nav div.ww {
 
 /* غاية الكود: إخفاء نص زر التواصل لبطاقة الكتاب عند التحويم */
 .zz .aa a:hover {
-  font-size: 0;
+    font-size: 0;
 }
 
 /* غاية الكود: إظهار رقم هاتف صاحب بلاغ الكتاب عند التحويم على الزر */
 /* إظهار الرقم الجديد بدلاً منه */
 .zz .aa a:hover::after {
-  content: "0912245816";
-  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+    content: "0912245816";
+    font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
 }
 
 
@@ -740,14 +751,14 @@ nav div.ww {
 
 /* غاية الكود: إخفاء نص زر التواصل لبطاقة الآيفون عند التحويم */
 .zz .bb a:hover {
-  font-size: 0;
+    font-size: 0;
 }
 
 /* غاية الكود: إظهار رقم هاتف صاحب بلاغ الآيفون عند التحويم على الزر */
 /* إظهار الرقم الجديد بدلاً منه */
 .zz .bb a:hover::after {
-  content: "0936645219";
-  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+    content: "0936645219";
+    font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
 }
 /* ====================================================================================*/
 
@@ -789,6 +800,7 @@ main.dfd {
 /* غاية الكود: تنسيق الشكل الأساسي المشترك لبطاقات الإحصائيات */
 .dfd div {
     width: 300px;
+    max-width: 100%;
     height: 230px;
 
     display: flex;
@@ -1012,7 +1024,7 @@ nav.ahmed {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-     position: sticky;
+    position: sticky;
     top: 0;
    
 }
@@ -1151,6 +1163,7 @@ nav.ahmed {
     align-items: center;
     justify-content: center;
     gap: 14px;
+    flex-wrap: wrap;
 }
 
 /* غاية الكود: تنسيق أزرار أيقونات التواصل الاجتماعي وحدودها وحركتها */
@@ -1231,27 +1244,28 @@ nav.ahmed {
 /*   -------------------------------------------------------------------- */
 /* غاية الكود: تنسيق صندوق نموذج إضافة بلاغ جديد وتحديد عرضه وحدوده وظله */
 .new {
-  width: 100%;
-  max-width: 520px;
-  background-color: #16233b;
-  border: 1px solid #00c6ff;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    width: 100%;
+    max-width: 520px;
+    background-color: #16233b;
+    border: 1px solid #00c6ff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
 /* غاية الكود: ترتيب عناصر النموذج داخل الصندوق بشكل عمودي */
 .new form {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
 }
 
 /* غاية الكود: تنسيق عنوان النموذج وتوسيطه وتحديد لونه وحجمه */
 .new h1 {
-  font-size: 26px;
-  color: #00c6ff;
-  text-align: center;
-  margin-bottom: 25px;
+    font-size: 26px;
+    color: #00c6ff;
+    text-align: center;
+    margin-bottom: 25px;
 }
 
 /* غاية الكود: ترتيب التسميات وحقول الإدخال أفقياً مع مسافة سفلية بين كل صف */
@@ -1261,123 +1275,246 @@ nav.ahmed {
 .acc,
 .av,
 .img-box {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 16px;
 }
 
 /* غاية الكود: تنسيق عرض وخط ولون تسميات الحقول */
 label {
-  width: 115px;
-  flex-shrink: 0;
-  font-size: 14px;
-  font-weight: bold;
-  color: #ffffff;
+    width: 115px;
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
 }
 
 /* غاية الكود: تنسيق حقول الإدخال النصية وحدودها وألوانها */
 input {
-  flex: 1;
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid #00c6ff;
-  background-color: #16233b;
-  color: #ffffff;
-  font-size: 14px;
+    flex: 1;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #00c6ff;
+    background-color: #16233b;
+    color: #ffffff;
+    font-size: 14px;
 }
 
 /* غاية الكود: تحديد لون النص الإرشادي داخل حقول الإدخال */
 input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.5);
 }
 
 /* غاية الكود: إظهار هالة تركيز زرقاء عند تحديد حقل الإدخال */
 input:focus {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 198, 255, 0.2);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 198, 255, 0.2);
 }
 
 /* تنسيق حقل إضافة صورة المفقود */
 /* غاية الكود: تنسيق حقل رفع ملف الصورة بحد متقطع */
 input[type="file"] {
-  padding: 8px 10px;
-  border-style: dashed;
-  cursor: pointer;
+    padding: 8px 10px;
+    border-style: dashed;
+    cursor: pointer;
 }
 
 /* غاية الكود: تنسيق زر اختيار الملف داخل حقل رفع الصورة */
 input[type="file"]::file-selector-button {
-  background-color: #00c6ff;
-  color: #16233b;
-  border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
-  margin-left: 10px;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
+    background-color: #00c6ff;
+    color: #16233b;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin-left: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
 }
 
 /* غاية الكود: تقليل شفافية زر اختيار الملف عند التحويم عليه */
 input[type="file"]::file-selector-button:hover {
-  opacity: 0.85;
+    opacity: 0.85;
 }
 
 /* الأزرار والروابط في الأسفل: الرجوع أولاً ثم تأكيد البلاغ */
 /* غاية الكود: ترتيب أزرار وروابط أسفل النموذج وتحديد المسافة بينهما */
 .abb {
-  margin-top: 20px;
-  display: flex;
-  justify-content: flex-start;
-  gap: 120px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 120px;
+    flex-wrap: wrap;
 }
 
 /* غاية الكود: تنسيق الشكل المشترك لأزرار وروابط أسفل النموذج */
 .abb button,
 .abb a {
-  padding: 10px 18px;
-  border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #ffffff;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* رابط الرجوع باللون الأحمر وفي نفس الموقع السابق */
 /* غاية الكود: تلوين رابط الرجوع بالأحمر ووضعه في المقدمة */
 .abb a {
-  background-color: #dc2626;
-  order: -1;
+    background-color: #dc2626;
+    order: -1;
 }
 
 /* زر تأكيد البلاغ باللون الأخضر */
 /* غاية الكود: تلوين زر تأكيد البلاغ بالأخضر */
 .abb button[type="button"] {
-  background-color: #16a34a;
+    background-color: #16a34a;
 }
 
 /* على الشاشات الصغيرة جداً يصبح الـ label فوق مربع النص لعدم ضغط الحقل */
 /* غاية الكود: جعل تسمية الحقل فوق حقل الإدخال على الشاشات الضيقة جداً */
 @media (max-width: 480px) {
-  .az,
-  .ax,
-  .acc,
-  .av,
-  .img-box {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-  }
+    .az,
+    .ax,
+    .acc,
+    .av,
+    .img-box {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
 
-  label {
-    width: auto;
-  }
+    label {
+        width: auto;
+    }
+}
+
+/* ==========================================
+   تجاوب كامل لشاشات الهاتف
+   ========================================== */
+@media (max-width: 768px) {
+    nav,
+    nav.ahmed {
+        padding: 10px 14px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    nav .brand-ar,
+    nav div .brand-en {
+        font-size: 19px;
+    }
+
+    nav .nav-links {
+        gap: 8px;
+        width: 100%;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 14px;
+        padding: 7px 10px;
+    }
+
+    main {
+        flex-direction: column;
+        width: 94%;
+        margin: 40px auto 15px;
+        padding: 24px 16px;
+        gap: 16px;
+    }
+
+    main h1 {
+        font-size: 23px;
+        line-height: 1.5;
+    }
+
+    main h1 .new-line {
+        font-size: 25px;
+        margin-top: 8px;
+    }
+
+    main .pi {
+        width: 220px;
+        height: 155px;
+    }
+
+    div.cv {
+        margin: 12px auto 35px;
+        line-height: 1.8;
+    }
+
+    form {
+        flex-direction: column;
+        width: 94%;
+        max-width: 94%;
+        margin: 24px auto;
+        gap: 12px;
+    }
+
+    form .in {
+        width: 100%;
+        height: 52px;
+    }
+
+    form .btn {
+        width: 100%;
+    }
+
+    video {
+        width: 94%;
+        height: 230px;
+        margin: 45px auto;
+        border-radius: 20px;
+    }
+
+    section {
+        gap: 24px;
+        margin: 45px auto;
+    }
+
+    section a.ma {
+        width: 100%;
+        max-width: 340px;
+        font-size: 17px;
+        padding: 0 20px;
+    }
+
+    .h {
+        width: 92%;
+        max-width: 340px;
+        margin: 20px auto;
+        padding: 12px 20px;
+    }
+
+    .site-footer {
+        padding: 28px 16px 18px;
+    }
+
+    .footer-social .social-icons {
+        gap: 12px;
+    }
+
+    .footer-social .social-icons a {
+        margin: 0 8px;
+    }
+
+    .new {
+        width: 94%;
+        margin: 20px auto;
+        padding: 18px;
+    }
+
+    .abb {
+        gap: 12px;
+        justify-content: space-between;
+    }
 }
