@@ -1,0 +1,1383 @@
+/* غاية الكود: إعادة ضبط الهوامش الخارجية والداخلية وتوحيد حساب أبعاد العناصر */
+/* إعادة ضبط الهوامش الأساسية */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+/* ------------------------------------------*/
+/* ------------------------------------------*/
+
+
+/* غاية الكود: تحديد خلفية الصفحة المتدرجة والخط العام ولون النصوص الأساسي */
+/* خلفية الصفحة بتدرج داكن ناعم */
+body {
+    background: radial-gradient(circle at top, #16233b 0%, #0E1625 65%, #080d17 100%);
+    min-height: 100vh;
+    font-family: 'Courier New', Courier, monospace;
+    color: #e6f1ff;
+}
+
+
+
+/* ------------------------------------------*/
+/* ------------------------------------------*/
+
+
+/* غاية الكود: تنسيق شريط التنقل العلوي وتثبيته وجعله شبه شفاف مع تأثير الضبابية */
+/* شريط التنقل */
+nav {
+    background-color: rgba(14, 22, 37, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(61, 255, 139, 0.18);
+    width: 100%;
+    min-height: 75px;
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+     position: sticky;
+    top: 0;
+    z-index: 1000; /* يضمن بقاء الناف فوق جميع العناصر والصور عند التمرير */
+    
+    /* ملاحظة هامة: يجب وضع لون خلفية لكي لا يظهر النص الذي تحته بشكل شفاف */
+    
+}
+
+
+/* غاية الكود: تنسيق اسم المنصة باللغة العربية ولونه الأخضر المتوهج في شريط التنقل */
+/* كلمة لقيتها وأيقونة العدسة المكبرة في أقصى اليمين */
+nav .brand-ar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #3DFF8B;
+    text-shadow: 0 0 12px rgba(61, 255, 139, 0.25);
+}
+
+
+/* غاية الكود: ضبط أبعاد أيقونة العدسة المكبرة ولونها الأبيض داخل شريط التنقل */
+/* لون العدسة المكبرة أبيض */
+nav .search-icon {
+    width: 22px;
+    height: 22px;
+    color: #FFFFFF;
+    flex-shrink: 0;
+}
+
+
+/* غاية الكود: ترتيب روابط التنقل أفقياً وتوسيطها داخل شريط التنقل */
+/* حاوية الروابط في المنتصف */
+nav .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+
+/* غاية الكود: تنسيق شكل وحجم وحركة الانتقال لروابط شريط التنقل */
+/* روابط التنقل */
+nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+
+/* غاية الكود: تغيير لون وخلفية وحركة رابط التنقل عند مرور المؤشر عليه */
+nav a:hover {
+    background-color: rgba(61, 255, 139, 0.1);
+    color: #7affb2;
+    transform: translateY(-1px);
+}
+
+/* غاية الكود: تنسيق اسم المنصة بالإنجليزية وتباعد أحرفه وتوهجه الأخضر */
+/* علامة الإنجليزية في أقصى اليسار */
+nav div .brand-en {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3DFF8B;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 12px rgba(61, 255, 139, 0.25);
+  
+}
+
+
+
+
+/* ------------------------------------------*/
+/* ------------------------------------------*/
+
+
+/* غاية الكود: تنسيق صندوق القسم الترحيبي الرئيسي وحدوده وإضاءته وتأثيره */
+/* المحتوى الرئيسي */
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 820px;
+    margin: 100px auto 15px;
+    padding: 36px 24px;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid #c471f5;
+    border-radius: 18px;
+    box-shadow: 0 16px 40px #c471f5;
+
+     border: 2px solid #3DFF8B;
+    box-shadow:
+        0 0 18px rgba(61, 255, 139, 0.32),
+        0 10px 26px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* غاية الكود: تنسيق حجم العنوان الرئيسي وارتفاع السطور ولون النص في القسم الترحيبي */
+main h1 {
+    font-size: 32px;
+    line-height: 1.6;
+    color: #f4f8fb;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    margin: 0;
+    word-spacing: 0.5px;
+}
+
+/* غاية الكود: جعل السطر الثاني في العنوان الرئيسي يظهر كسطر مستقل بحجم أكبر */
+main h1 .new-line {
+    display: block;
+    margin-top: 12px;
+    font-size: 36px;
+    color: #f4f8fb;
+        word-spacing: 0.5px;
+
+}
+
+/* غاية الكود: تلوين الكلمات المميزة باللون الأخضر المتوهج داخل العنوان الرئيسي */
+main h1 .green,
+main h1 .cc {
+    color: #3DFF8B;
+    text-shadow: 0 0 16px rgba(61, 255, 139, 0.35);
+            word-spacing: 1px;
+
+}
+
+/* غاية الكود: تحديد أبعاد وقص الصورة التوضيحية داخل القسم الرئيسي */
+main .pi {
+    width: 280px;
+    height: 200px;
+    flex-shrink: 0;
+    object-fit: cover;
+    margin: 0;
+    
+}
+
+/* غاية الكود: رفع الصندوق الرئيسي وزيادة توهجه عند مرور المؤشر عليه */
+main:hover {
+    transform: translateY(-3px);
+    border-color: #7bffb2;
+    box-shadow:
+        0 0 26px rgba(61, 255, 139, 0.55),
+        0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+
+
+
+
+
+/* ------------------------------------------*/
+/* ------------------------------------------*/
+
+
+/* غاية الكود: توسيط وتباعد العبارة التعريفية وتحديد ارتفاع أسطرها */
+div.cv {
+    margin: 15px auto 70px; /* 30px للأعلى، auto لليمين واليسار، 0 للأسفل */
+    text-align: center;
+    line-height: 50px;
+    font-size: 14px;
+}
+
+
+
+/* ------------------------------------------*/
+/* ------------------------------------------*/
+
+
+/* غاية الكود: ترتيب نموذج البحث أفقياً من اليمين لليسار وتوسيطه في الصفحة */
+form {
+    direction: rtl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: fit-content;
+    margin: 40px auto;
+}
+
+/* غاية الكود: تنسيق حقل إدخال البحث الدائري وحدوده ولونه وحركته */
+form .in {
+    flex: 1;
+  width: 550px;
+    height: 60px;
+    padding: 0 22px;
+    border-radius: 50px;
+    border: 3px solid #c471f5;
+    color: #020202;
+    background-color: white;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* غاية الكود: تنسيق لون ووزن وحجم النص الإرشادي داخل حقل البحث */
+form .in::placeholder,
+input.in::placeholder {
+    color: #101c30;
+    font-size: 16px;
+    font-weight: 550;
+    opacity:1;
+}
+
+
+/* غاية الكود: تنسيق زر البحث الدائري ولونه وحركته عند التفاعل */
+form .btn {
+    width: 150px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #0E1625;
+    background-color: #c471f5;
+    padding: 10px 26px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #080d17;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+
+/* غاية الكود: تغيير لون زر البحث ورفعه وإضافة ظل متوهج عند التحويم عليه */
+form .btn:hover {
+  background-color: #00c6ff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(61, 255, 139, 0.35);
+}
+
+/* غاية الكود: تأثير ضغط خفيف على زر البحث عند النقر عليه */
+form .btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+
+
+
+
+/* ------------------------------------------*/
+/* ------------------------------------------*/
+
+
+/* غاية الكود: تنسيق عنصر الفيديو وأبعاده وحوافه الدائرية وطريقة عرض محتواه */
+video {
+    display: block;
+    width: 80%;
+    height: 450px;
+    margin: 100px auto;
+    padding: 8px;
+    object-fit: cover;
+    border: 2px solid rgba(61, 255, 139, 0.45);
+    border-radius: 28px;
+    background-color: rgba(14, 22, 37, 0.6);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+
+
+
+/* ------------------------------------------*/
+/* ------------------------------------------*/
+
+
+/* غاية الكود: تنسيق حاوية قسم زر الإبلاغ وتوزيع عناصره */
+section {
+    direction: rtl;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 200px;
+    margin: 100px auto;
+}
+
+/* غاية الكود: تنسيق زر الإبلاغ عن مفقود بتدرج أخضر وحدود وظلال بارزة */
+section a.ma {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 54px;
+    padding: 0 36px;
+    border-radius: 50px;
+    text-decoration: none;
+   font-size: 20px;
+    font-weight: bold;
+font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #0E1625;
+    background: linear-gradient(135deg, #64ffa4 0%, #3DFF8B 55%, #1fd66c 100%);
+    border: 2px solid rgba(223, 212, 212, 0.35);
+    box-shadow:
+        0 0 0 2px rgba(247, 248, 248, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.72),
+        0 8px 22px rgba(245, 237, 237, 0.38);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    width: 400px;
+    flex-direction: row-reverse;
+    gap: 17px;
+
+}
+
+
+
+/* غاية الكود: تغيير تدرج لون زر الإبلاغ ورفعه قليلاً عند التحويم عليه */
+section a.ma:hover {
+    transform: translateY(-3px) scale(1.015);
+  background: linear-gradient(135deg, #22c7fc 0%, #00B8F4 55%, #0095c8 100%);
+  color: #101c30;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 14px 28px -6px rgba(39, 161, 170, 0.45),
+    0 6px 14px -4px rgba(22, 35, 59, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+
+
+
+
+/* ------------------------------------------*/
+/* ------------------------------------------*/
+
+
+/* غاية الكود: ضبط حجم وشكل الصورة الصغيرة داخل شريط التنقل */
+nav div .pi {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%; /* اختياري إذا أردتها دائرية */
+}
+/* غاية الكود: ترتيب الشعار الإنجليزي والصورة الصغيرة جنباً إلى جنب داخل شريط التنقل */
+nav div.ww {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+
+/* ------------------------------------------*/
+/* ------------------------------------------*/
+
+
+/* غاية الكود: تنسيق شارة عنوان قسم أحدث البلاغات بتدرج بنفسجي وحواف دائرية */
+.h {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 400px;
+  padding: 14px 32px;
+  margin: 20px 470px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c471f5 0%, #c471f5 55%, #c847cc 100%);
+  color: #07131a;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 10px 24px -6px rgba(0, 184, 244, 0.38),
+    0 4px 12px -4px rgba(22, 35, 59, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+
+
+/* غاية الكود: تغيير لون شارة العنوان ورفعها عند مرور المؤشر عليها */
+.h:hover {
+  transform: translateY(-3px) scale(1.015);
+  background: linear-gradient(135deg, #22c7fc 0%, #00B8F4 55%, #0095c8 100%);
+  color: #101c30;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 14px 28px -6px rgba(39, 161, 170, 0.45),
+    0 6px 14px -4px rgba(22, 35, 59, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================   ========================================== */
+/* ==========================================
+   الحاويات الرئيسية للبطاقات
+   ========================================== */
+
+
+/* غاية الكود: ترتيب صفوف بطاقات البلاغات بنظام مرن متجاوب مع تحديد العرض والمسافات */
+.zz,
+.xm {
+  width: min(92%, 1160px);
+  margin: 24px auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 28px;
+}
+
+/* ==========================================
+   البطاقات (Sections)
+   ========================================== */
+/* غاية الكود: تنسيق بطاقة البلاغ الفردية من حيث الأبعاد والحدود والخلفية والترتيب العمودي */
+.zz section,
+.xm section {
+  flex: 1 1 280px;
+  max-width: 340px;
+  min-height: 360px;
+  padding: 28px 22px 32px;
+  border-radius: 32px;
+  border: 2px solid rgba(34, 199, 252, 0.45);
+  background: linear-gradient(180deg, #101c30 0%, #162540 100%);
+  box-shadow: 0 14px 32px rgba(9, 18, 34, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* غاية الكود: رفع بطاقة البلاغ وإبراز حدودها وظلها عند التحويم عليها */
+.zz section:hover,
+.xm section:hover {
+  transform: translateY(-6px);
+  border-color: #22c7fc;
+  box-shadow: 0 18px 38px rgba(34, 199, 252, 0.22);
+}
+
+/* ==========================================
+   صناديق الصور داخل البطاقات
+   ========================================== */
+/* غاية الكود: تنسيق إطار وصندوق عرض صورة المفقود داخل كل بطاقة */
+.zz section div,
+.xm section div {
+  box-sizing: border-box;
+  width: 150px;
+  height: 150px;
+  margin-top: 4px;
+  padding: 0;
+  border-radius: 24px;
+  background-color: #00b8f4;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  border: 2px solid rgba(100, 255, 164, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 184, 244, 0.25);
+  flex-shrink: 0;
+}
+
+/* غاية الكود: زيادة استدارة حواف صندوق الصورة لبطاقات محددة */
+.zz section.cc div,
+.xm section.zv div {
+  border-radius: 32px;
+}
+
+/* ==========================================
+   صور البطاقات العلوية
+   ========================================== */
+/* غاية الكود: تعيين صورة خلفية لبطاقة الكتاب */
+.zz section.aa div,
+.xm section.aa div {
+  background-image: url("db7489fc0fdd6057d51c762567eba685.jpg");
+}
+
+/* غاية الكود: تعيين صورة خلفية لبطاقة الآيفون */
+.zz section.bb div,
+.xm section.bb div {
+  background-image: url("312808ebe09c2845a5a9c602c11f8943.jpg");
+}
+
+/* غاية الكود: تعيين صورة خلفية لبطاقة الدراجة */
+.zz section.cc div,
+.xm section.cc div {
+  background-image: url("6d3ce75565eecc267968f6409f6d41de.jpg");
+}
+
+/* ==========================================
+   صور البطاقات السفلية
+   ========================================== */
+/* غاية الكود: تعيين صورة خلفية لبطاقة المال */
+.zz section.zx div,
+.xm section.zx div {
+  background-image: url("52a97e8455ff61492e9ce377a5169e45.jpg");
+}
+
+/* غاية الكود: تعيين صورة خلفية لبطاقة السماعة */
+.zz section.zc div,
+.xm section.zc div {
+  background-image: url("3827e7a9fae50319039fe52bcf79a202.jpg");
+}
+
+/* غاية الكود: تعيين صورة خلفية لبطاقة المفتاح */
+.zz section.zv div,
+.xm section.zv div {
+  background-image: url("74299e4f2b37a2d22d3baeb201531a6a.jpg");
+}
+
+/* ==========================================
+   النصوص والعناوين
+   ========================================== */
+/* غاية الكود: تنسيق عنوان اسم الغرض المفقود داخل البطاقة */
+.zz section h1,
+.xm section h1 {
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: #f4f8fc;
+}
+
+/* غاية الكود: تنسيق نص موقع العثور على الغرض داخل البطاقة */
+.zz section h4,
+.xm section h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  color: #8fd8ff;
+}
+
+/* غاية الكود: تنسيق نص وصف البلاغ داخل البطاقة */
+.zz section p,
+.xm section p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: center;
+  color: #cbd8ea;
+}
+
+/* ==========================================
+   أزرار الروابط
+   ========================================== */
+/* غاية الكود: تنسيق زر التواصل داخل بطاقات البلاغات */
+.zz section a,
+.xm section a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  min-height: 46px;
+  padding: 10px 22px;
+  margin-top: 6px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0e192b;
+  background: linear-gradient(135deg, #64ffa4 0%, #3be898 100%);
+  box-shadow: 0 8px 18px rgba(100, 255, 164, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+/* غاية الكود: تحسين مظهر زر التواصل عند مرور المؤشر عليه */
+.zz section a:hover,
+.xm section a:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 12px 22px rgba(100, 255, 164, 0.35);
+}
+
+/* غاية الكود: إعادة زر التواصل لوضعه الطبيعي لحظة النقر */
+.zz section a:active,
+.xm section a:active {
+  transform: translateY(0);
+}
+
+/* ==========================================
+   تجاوب الشاشات الصغيرة
+   ========================================== */
+/* غاية الكود: تكييف عرض البطاقات وحجم صورها ونصوصها على الشاشات الصغيرة */
+@media (max-width: 600px) {
+  .zz,
+  .xm {
+    width: 94%;
+    gap: 18px;
+  }
+
+  .zz section,
+  .xm section {
+    max-width: 100%;
+    min-height: auto;
+    padding: 22px 16px 26px;
+    border-radius: 24px;
+  }
+
+  .zz section div,
+  .xm section div {
+    width: 130px;
+    height: 130px;
+  }
+
+  .zz section h1,
+  .xm section h1 {
+    font-size: 20px;
+  }
+}
+
+
+/* غاية الكود: إخفاء نص زر التواصل لبطاقة المال عند التحويم */
+/* إخفاء النص الأصلي عند تمرير الفأرة */
+.xm .zx a:hover {
+  font-size: 0;
+}
+
+/* غاية الكود: إظهار رقم هاتف صاحب بلاغ المال عند التحويم على الزر */
+/* إظهار الرقم الجديد بدلاً منه */
+.xm .zx a:hover::after {
+  content: "0946124312";
+  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+}
+
+
+
+
+/* غاية الكود: إخفاء نص زر التواصل لبطاقة السماعة عند التحويم */
+.xm .zc a:hover {
+  font-size: 0;
+}
+
+/* غاية الكود: إظهار رقم هاتف صاحب بلاغ السماعة عند التحويم على الزر */
+/* إظهار الرقم الجديد بدلاً منه */
+.xm .zc a:hover::after {
+  content: "0912548406";
+  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+}
+
+
+
+/* غاية الكود: إخفاء نص زر التواصل لبطاقة المفتاح عند التحويم */
+.xm .zv a:hover {
+  font-size: 0;
+}
+
+/* غاية الكود: إظهار رقم هاتف صاحب بلاغ المفتاح عند التحويم على الزر */
+/* إظهار الرقم الجديد بدلاً منه */
+.xm .zv a:hover::after {
+  content: "0921111111";
+  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+}
+
+
+
+
+
+/* غاية الكود: إخفاء نص زر التواصل لبطاقة الساعة عند التحويم */
+.zz .cc a:hover {
+  font-size: 0;
+}
+
+/* غاية الكود: إظهار رقم هاتف صاحب بلاغ الساعة عند التحويم على الزر */
+/* إظهار الرقم الجديد بدلاً منه */
+.zz .cc a:hover::after {
+  content: "0925152534";
+  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+}
+
+
+
+
+/* غاية الكود: إخفاء نص زر التواصل لبطاقة الكتاب عند التحويم */
+.zz .aa a:hover {
+  font-size: 0;
+}
+
+/* غاية الكود: إظهار رقم هاتف صاحب بلاغ الكتاب عند التحويم على الزر */
+/* إظهار الرقم الجديد بدلاً منه */
+.zz .aa a:hover::after {
+  content: "0912245816";
+  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+}
+
+
+
+
+/* غاية الكود: إخفاء نص زر التواصل لبطاقة الآيفون عند التحويم */
+.zz .bb a:hover {
+  font-size: 0;
+}
+
+/* غاية الكود: إظهار رقم هاتف صاحب بلاغ الآيفون عند التحويم على الزر */
+/* إظهار الرقم الجديد بدلاً منه */
+.zz .bb a:hover::after {
+  content: "0936645219";
+  font-size: 16px; /* ضع هنا حجم الخط الأصلي للزر */
+}
+/* ====================================================================================*/
+
+
+
+
+
+
+
+
+/* ===============================
+   MAIN CONTAINER
+================================ */
+
+/* غاية الكود: تنسيق حاوية قسم الإحصائيات وترتيب بطاقاتها بشكل مرن */
+main.dfd {
+    width: 95%;
+    min-height: 320px;
+    margin: 25px auto;
+    padding: 25px 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* ===============================
+   COMMON CARD DESIGN
+================================ */
+
+/* غاية الكود: تنسيق الشكل الأساسي المشترك لبطاقات الإحصائيات */
+.dfd div {
+    width: 300px;
+    height: 230px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+
+    border: none;
+    border-radius: 30px;
+
+    box-sizing: border-box;
+
+    transition: all .4s ease;
+}
+
+/* Decorative light effect */
+
+/* غاية الكود: إضافة دائرة إضاءة زخرفية في الزاوية العلوية اليمنى لبطاقة الإحصاء */
+.dfd div::before {
+    content: "";
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -90px;
+    right: -60px;
+
+    background: rgba(255,255,255,.20);
+    border-radius: 50%;
+}
+
+/* غاية الكود: إضافة دائرة إضاءة زخرفية في الزاوية السفلية اليسرى لبطاقة الإحصاء */
+.dfd div::after {
+    content: "";
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    bottom: -70px;
+    left: -40px;
+
+    background: rgba(255,255,255,.15);
+    border-radius: 50%;
+}
+
+/* ===============================
+   BLUE CARD
+================================ */
+
+/* غاية الكود: تلوين بطاقة الإحصاء الأولى بتدرج أزرق مع ظل داخلي وخارجي */
+.dfd .zaza {
+    background: linear-gradient(
+        135deg,
+        #00c6ff,
+        #0072ff
+    );
+
+    box-shadow:
+        0 15px 35px rgba(0,114,255,.25),
+        inset 0 1px 2px rgba(255,255,255,.5);
+}
+
+/* ===============================
+   GREEN CARD
+================================ */
+
+/* غاية الكود: تلوين بطاقة الإحصاء الثانية بتدرج أخضر مع ظل داخلي وخارجي */
+.dfd .baba {
+    background: linear-gradient(
+        135deg,
+        #38ef7d,
+        #11998e
+    );
+
+    box-shadow:
+        0 15px 35px rgba(17,153,142,.25),
+        inset 0 1px 2px rgba(255,255,255,.5);
+}
+
+/* ===============================
+   PURPLE CARD
+================================ */
+
+/* غاية الكود: تلوين بطاقة الإحصاء الثالثة بتدرج بنفسجي مع ظل داخلي وخارجي */
+.dfd .vava {
+    background: linear-gradient(
+        135deg,
+        #c471f5,
+        #7b2ff7
+    );
+
+    box-shadow:
+        0 15px 35px rgba(123,47,247,.25),
+        inset 0 1px 2px rgba(255,255,255,.5);
+}
+
+/* ===============================
+   HOVER EFFECT
+================================ */
+
+/* غاية الكود: تكبير ورفع بطاقة الإحصاء عند مرور المؤشر عليها */
+.dfd div:hover {
+    transform: translateY(-13px) scale(1.035);
+}
+
+/* غاية الكود: زيادة توهج الظل الأزرق عند التحويم على البطاقة الزرقاء */
+.dfd .zaza:hover {
+    box-shadow: 0 22px 45px rgba(0,114,255,.4);
+}
+
+/* غاية الكود: زيادة توهج الظل الأخضر عند التحويم على البطاقة الخضراء */
+.dfd .baba:hover {
+    box-shadow: 0 22px 45px rgba(17,153,142,.4);
+}
+
+/* غاية الكود: زيادة توهج الظل البنفسجي عند التحويم على البطاقة البنفسجية */
+.dfd .vava:hover {
+    box-shadow: 0 22px 45px rgba(123,47,247,.4);
+}
+
+/* ===============================
+   ICONS
+================================ */
+
+/* غاية الكود: تنسيق صندوق وأيقونة كل بطاقة إحصائية */
+.dfd i {
+    color: white;
+    font-size: 38px;
+
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,.22);
+
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 22px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+
+    transition: .4s;
+    z-index: 1;
+}
+
+/* غاية الكود: إمالة وتكبير أيقونة الإحصاء عند التحويم على البطاقة */
+.dfd div:hover i {
+    transform: rotate(-8deg) scale(1.12);
+    background: rgba(255,255,255,.35);
+}
+
+/* ===============================
+   NUMBERS
+================================ */
+
+/* غاية الكود: تنسيق أرقام الإحصائيات من حيث الحجم والوزن والتباعد والظل */
+.dfd span {
+    color: white;
+    font-size: 39px;
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    text-shadow: 0 3px 8px rgba(0,0,0,.15);
+    z-index: 1;
+}
+
+/* ===============================
+   DESCRIPTION
+================================ */
+
+/* غاية الكود: تنسيق نص وصف كل رقم إحصائي داخل البطاقة */
+.dfd p {
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+
+    margin: 0;
+    z-index: 1;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+/* غاية الكود: ضبط عرض وتباعد بطاقات الإحصائيات على الشاشات المتوسطة والصغيرة */
+@media (max-width: 768px) {
+
+    main.dfd {
+        width: 100%;
+        height: auto;
+        padding: 20px 10px;
+        gap: 25px;
+    }
+
+    .dfd div {
+        width: 90%;
+        max-width: 350px;
+    }
+}
+
+
+/* غاية الكود: تنسيق شريط تنقل إضافي يحمل الكلاس ahmed */
+nav.ahmed {
+    background-color: rgba(14, 22, 37, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(61, 255, 139, 0.18);
+    width: 100%;
+    min-height: 75px;
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+     position: sticky;
+    top: 0;
+   
+}
+
+
+
+
+
+/* =============================================================== */
+
+
+
+/* غاية الكود: تنسيق الفوتر السفلي وخلفية الضبابية وحدوده العلوية */
+/* تنسيق الفوتر ليطابق تصميم الـ Nav */
+.site-footer {
+    background-color: rgba(14, 22, 37, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(61, 255, 139, 0.18);
+    color: #e2e8f0;
+    width: 100%;
+    padding: 40px 32px 20px;
+    margin-top: auto;
+    position: relative;
+    z-index: 10;
+}
+
+/* غاية الكود: توزيع وتنسيق محتويات الفوتر الرئيسية داخل حاوية بعرض أقصى */
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(61, 255, 139, 0.12);
+}
+
+/* غاية الكود: تحديد عرض ومساحة قسم التعريف بالمبادرة داخل الفوتر */
+/* قسم وصف المبادرة */
+.footer-about {
+    flex: 1;
+    min-width: 280px;
+    max-width: 550px;
+}
+
+/* غاية الكود: محاذاة شعار واسم المبادرة أفقياً في الفوتر */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* غاية الكود: ضبط أبعاد واستدارة شعار المبادرة في الفوتر */
+.footer-logo {
+    width: 100px;  /* تم التكبير من 36px إلى 60px */
+    height: 100px; /* تم التكبير من 36px إلى 60px */
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* غاية الكود: تنسيق عنوان المبادرة باللون الأخضر داخل الفوتر */
+.footer-about h3 {
+    color: #3dff8b; /* نفس درجة الأخضر في الحدود */
+    font-size: 1.3rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* غاية الكود: تنسيق فقرة وصف المبادرة في الفوتر */
+.footer-about p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* غاية الكود: تحديد العرض الأدنى لقسم الروابط السريعة في الفوتر */
+/* قسم الروابط السريعة */
+.footer-links {
+    min-width: 180px;
+}
+
+/* غاية الكود: تنسيق عنوان قائمة الروابط السريعة في الفوتر */
+.footer-links h4 {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+/* غاية الكود: إزالة نقاط القائمة وتصفير الهوامش لقائمة الروابط السريعة */
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* غاية الكود: إضافة مسافة سفلية بين عناصر قائمة الروابط السريعة */
+.footer-links ul li {
+    margin-bottom: 8px;
+}
+
+/* غاية الكود: تنسيق روابط القائمة السريعة وتأثير انتقالها */
+.footer-links ul li a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease, padding-right 0.3s ease;
+}
+
+/* غاية الكود: تلوين رابط القائمة وإزاحته قليلاً عند مرور المؤشر عليه */
+.footer-links ul li a:hover {
+    color: #3dff8b;
+    padding-right: 5px;
+}
+
+/* غاية الكود: توسيط وتنظيم قسم أيقونات التواصل الاجتماعي في أسفل الفوتر */
+/* قسم أيقونات التواصل الاجتماعي في الأسفل أفقياً */
+.footer-social {
+    flex-basis: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 6px;
+}
+
+/* غاية الكود: ترتيب أيقونات التواصل الاجتماعي في صف أفقي متوسّط */
+.footer-social .social-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+/* غاية الكود: تنسيق أزرار أيقونات التواصل الاجتماعي وحدودها وحركتها */
+.footer-social .social-icons a {
+    width: 42px;
+    height: 42px;
+    margin: auto 60px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(61, 255, 139, 0.18);
+    color: #94a3b8;
+    font-size: 1.2rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+/* غاية الكود: تغيير لون ورفع أيقونة التواصل الاجتماعي عند التحويم عليها */
+.footer-social .social-icons a:hover {
+    color: #52c779;
+    background-color: rgba(61, 200, 255, 0.1);
+    border-color: #00ff80;
+    transform: translateY(-20px);
+}
+
+/* غاية الكود: تنسيق شريط حقوق الملكية السفلي وتوسيط نصه */
+/* شريط الحقوق السفلي */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 20px auto 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #9ba8a1;
+}
+
+/* غاية الكود: تلوين أسماء المصممين في شريط الحقوق السفلي */
+.footer-bottom strong {
+    color: #00c6ff;
+    font-weight: 600;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*   -------------------------------------------------------------------- */
+/*   -------------------------------------------------------------------- */
+/*   -------------------------------------------------------------------- */
+/* غاية الكود: تنسيق صندوق نموذج إضافة بلاغ جديد وتحديد عرضه وحدوده وظله */
+.new {
+  width: 100%;
+  max-width: 520px;
+  background-color: #16233b;
+  border: 1px solid #00c6ff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* غاية الكود: ترتيب عناصر النموذج داخل الصندوق بشكل عمودي */
+.new form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* غاية الكود: تنسيق عنوان النموذج وتوسيطه وتحديد لونه وحجمه */
+.new h1 {
+  font-size: 26px;
+  color: #00c6ff;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* غاية الكود: ترتيب التسميات وحقول الإدخال أفقياً مع مسافة سفلية بين كل صف */
+/* جعل الـ label بجانب حقل الإدخال من اليمين */
+.az,
+.ax,
+.acc,
+.av,
+.img-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+/* غاية الكود: تنسيق عرض وخط ولون تسميات الحقول */
+label {
+  width: 115px;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* غاية الكود: تنسيق حقول الإدخال النصية وحدودها وألوانها */
+input {
+  flex: 1;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #00c6ff;
+  background-color: #16233b;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+/* غاية الكود: تحديد لون النص الإرشادي داخل حقول الإدخال */
+input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* غاية الكود: إظهار هالة تركيز زرقاء عند تحديد حقل الإدخال */
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 198, 255, 0.2);
+}
+
+/* تنسيق حقل إضافة صورة المفقود */
+/* غاية الكود: تنسيق حقل رفع ملف الصورة بحد متقطع */
+input[type="file"] {
+  padding: 8px 10px;
+  border-style: dashed;
+  cursor: pointer;
+}
+
+/* غاية الكود: تنسيق زر اختيار الملف داخل حقل رفع الصورة */
+input[type="file"]::file-selector-button {
+  background-color: #00c6ff;
+  color: #16233b;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+/* غاية الكود: تقليل شفافية زر اختيار الملف عند التحويم عليه */
+input[type="file"]::file-selector-button:hover {
+  opacity: 0.85;
+}
+
+/* الأزرار والروابط في الأسفل: الرجوع أولاً ثم تأكيد البلاغ */
+/* غاية الكود: ترتيب أزرار وروابط أسفل النموذج وتحديد المسافة بينهما */
+.abb {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-start;
+  gap: 120px;
+}
+
+/* غاية الكود: تنسيق الشكل المشترك لأزرار وروابط أسفل النموذج */
+.abb button,
+.abb a {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* رابط الرجوع باللون الأحمر وفي نفس الموقع السابق */
+/* غاية الكود: تلوين رابط الرجوع بالأحمر ووضعه في المقدمة */
+.abb a {
+  background-color: #dc2626;
+  order: -1;
+}
+
+/* زر تأكيد البلاغ باللون الأخضر */
+/* غاية الكود: تلوين زر تأكيد البلاغ بالأخضر */
+.abb button[type="button"] {
+  background-color: #16a34a;
+}
+
+/* على الشاشات الصغيرة جداً يصبح الـ label فوق مربع النص لعدم ضغط الحقل */
+/* غاية الكود: جعل تسمية الحقل فوق حقل الإدخال على الشاشات الضيقة جداً */
+@media (max-width: 480px) {
+  .az,
+  .ax,
+  .acc,
+  .av,
+  .img-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  label {
+    width: auto;
+  }
+}
